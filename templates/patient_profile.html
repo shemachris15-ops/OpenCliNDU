@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block title %}OpenCliNDU | Patient Profile{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Patient Profile</h1>
+    <p>Complete patient information and medical records.</p>
+</div>
+
+<div class="card patient-profile">
+
+    <div class="profile-header">
+        <div class="profile-avatar">👤</div>
+
+        <div>
+            <h2>{{ patient.first_name }} {{ patient.last_name }}</h2>
+            <p>Patient Number: <strong>{{ patient.patient_number }}</strong></p>
+            <span class="profile-status">Registered Patient</span>
+        </div>
+    </div>
+
+    <hr>
+
+    <h3>Personal Information</h3>
+
+    <div class="profile-grid">
+
+        <div>
+            <label>Date of Birth</label>
+            <p>{{ patient.date_of_birth }}</p>
+        </div>
+
+        <div>
+            <label>Gender</label>
+            <p>{{ patient.gender }}</p>
+        </div>
+
+        <div>
+            <label>Phone Number</label>
+            <p>{{ patient.phone or "Not provided" }}</p>
+        </div>
+
+        <div>
+            <label>Address</label>
+            <p>{{ patient.address or "Not provided" }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card">
+    <h2>Medical Records</h2>
+    <p>Consultations, diagnoses, prescriptions and clinical history will appear here as those modules are developed.</p>
+</div>
+
+<div class="card">
+    <h2>Laboratory & Radiology</h2>
+    <p>Laboratory orders, results and radiology reports will be displayed here in future stages.</p>
+</div>
+
+<div class="card">
+    <h2>Appointments & Billing</h2>
+    <p>Appointment history and billing records will be connected here.</p>
+</div>
+
+<a href="{{ url_for('patients') }}">← Back to Patients</a>
+
+{% endblock %}

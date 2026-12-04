@@ -1,0 +1,118 @@
+
+{% extends "base.html" %}
+
+{% block title %}OpenCliNDU | Billing{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Billing & Invoicing</h1>
+    <p>Manage patient invoices and payment records.</p>
+</div>
+
+<div class="card">
+
+    <h2>Create New Invoice</h2>
+
+    <form method="POST" action="{{ url_for('billing') }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Select Patient</label>
+
+                <select name="patient_id" required>
+                    <option value="">Choose a patient</option>
+
+                    {% for patient in patients %}
+                    <option value="{{ patient.id }}">
+                        {{ patient.patient_number }} -
+                        {{ patient.first_name }} {{ patient.last_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div>
+                <label>Total Amount</label>
+
+                <input
+                    type="number"
+                    name="total_amount"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Enter invoice amount"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Payment Status</label>
+
+                <select name="payment_status" required>
+                    <option value="Unpaid">Unpaid</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Partially Paid">Partially Paid</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Create Invoice</button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>Invoice History</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-container">
+
+        <table class="patient-table">
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Invoice Amount</th>
+                    <th>Payment Status</th>
+                    <th>Invoice Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for invoice in invoices %}
+
+                <tr>
+                    <td>{{ invoice.patient_name }}</td>
+                    <td>{{ "%.2f"|format(invoice.total_amount) }}</td>
+                    <td>{{ invoice.payment_status }}</td>
+                    <td>{{ invoice.created_at }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4">No invoices recorded yet.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

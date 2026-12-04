@@ -1,0 +1,116 @@
+
+{% extends "base.html" %}
+
+{% block title %}OpenCliNDU | Appointments{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Appointment Management</h1>
+    <p>Schedule and manage hospital appointments.</p>
+</div>
+
+<div class="card">
+
+    <h2>Schedule New Appointment</h2>
+
+    <form method="POST" action="{{ url_for('appointments') }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Select Patient</label>
+                <select name="patient_id" required>
+                    <option value="">Choose a patient</option>
+
+                    {% for patient in patients %}
+                    <option value="{{ patient.id }}">
+                        {{ patient.patient_number }} -
+                        {{ patient.first_name }} {{ patient.last_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div>
+                <label>Appointment Date</label>
+                <input type="date" name="appointment_date" required>
+            </div>
+
+            <div>
+                <label>Appointment Time</label>
+                <input type="time" name="appointment_time" required>
+            </div>
+
+            <div>
+                <label>Department</label>
+                <select name="department" required>
+                    <option value="">Select department</option>
+                    <option value="General Medicine">General Medicine</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Surgery">Surgery</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="Maternity">Maternity</option>
+                    <option value="Laboratory">Laboratory</option>
+                    <option value="Radiology">Radiology</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Schedule Appointment</button>
+
+    </form>
+
+</div>
+
+<div class="card">
+    <h2>Scheduled Appointments</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-container">
+
+        <table class="patient-table">
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>
+                        {{ appointment.first_name }}
+                        {{ appointment.last_name }}
+                    </td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>{{ appointment.department }}</td>
+                    <td>{{ appointment.status }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No appointments scheduled yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

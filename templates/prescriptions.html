@@ -1,0 +1,145 @@
+
+{% extends "base.html" %}
+
+{% block title %}OpenCliNDU | Prescriptions{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Prescription Management</h1>
+    <p>Record and manage patient medication prescriptions.</p>
+</div>
+
+<div class="card">
+
+    <h2>New Prescription</h2>
+
+    <form method="POST" action="{{ url_for('prescriptions') }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Select Patient</label>
+
+                <select name="patient_id" required>
+                    <option value="">Choose a patient</option>
+
+                    {% for patient in patients %}
+                    <option value="{{ patient.id }}">
+                        {{ patient.patient_number }} -
+                        {{ patient.first_name }} {{ patient.last_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div>
+                <label>Select Consultation</label>
+
+                <select name="consultation_id">
+                    <option value="">No consultation selected</option>
+
+                    {% for consultation in consultations %}
+                    <option value="{{ consultation.id }}">
+                        {{ consultation.patient_name }}
+                        — {{ consultation.consultation_date }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div>
+                <label>Medication Name</label>
+
+                <input
+                    type="text"
+                    name="medication"
+                    placeholder="Medication name"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Dosage</label>
+
+                <input
+                    type="text"
+                    name="dosage"
+                    placeholder="As prescribed by an authorized clinician"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div>
+            <label>Instructions</label>
+
+            <textarea
+                name="instructions"
+                rows="4"
+                placeholder="Enter prescription instructions"
+            ></textarea>
+        </div>
+
+        <button type="submit">Save Prescription</button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>Prescription History</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-container">
+
+        <table class="patient-table">
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Medication</th>
+                    <th>Dosage</th>
+                    <th>Instructions</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for prescription in prescriptions %}
+
+                <tr>
+                    <td>{{ prescription.patient_name }}</td>
+                    <td>{{ prescription.medication }}</td>
+                    <td>{{ prescription.dosage }}</td>
+                    <td>{{ prescription.instructions or "N/A" }}</td>
+                    <td>{{ prescription.created_at }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5">No prescriptions recorded yet.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

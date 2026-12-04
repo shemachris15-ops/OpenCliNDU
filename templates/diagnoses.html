@@ -1,0 +1,117 @@
+
+{% extends "base.html" %}
+
+{% block title %}OpenCliNDU | Diagnoses{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Diagnosis Management</h1>
+    <p>Record and manage diagnoses from patient consultations.</p>
+</div>
+
+<div class="card">
+
+    <h2>Record a New Diagnosis</h2>
+
+    <form method="POST" action="{{ url_for('diagnoses') }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Select Consultation</label>
+
+                <select name="consultation_id" required>
+                    <option value="">Choose a consultation</option>
+
+                    {% for consultation in consultations %}
+                    <option value="{{ consultation.id }}">
+                        {{ consultation.patient_name }}
+                        — {{ consultation.consultation_date }}
+                        — {{ consultation.chief_complaint }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div>
+                <label>Diagnosis Code (ICD-10)</label>
+
+                <input
+                    type="text"
+                    name="diagnosis_code"
+                    placeholder="Enter diagnosis code"
+                >
+            </div>
+
+        </div>
+
+        <div>
+            <label>Diagnosis Description</label>
+
+            <textarea
+                name="diagnosis"
+                rows="4"
+                placeholder="Enter the recorded diagnosis"
+                required
+            ></textarea>
+        </div>
+
+        <button type="submit">Save Diagnosis</button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>Recorded Diagnoses</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-container">
+
+        <table class="patient-table">
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Consultation Date</th>
+                    <th>Diagnosis</th>
+                    <th>Diagnosis Code</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in diagnoses %}
+
+                <tr>
+                    <td>{{ item.patient_name }}</td>
+                    <td>{{ item.consultation_date }}</td>
+                    <td>{{ item.diagnosis }}</td>
+                    <td>{{ item.diagnosis_code or "Not provided" }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4">No diagnoses recorded yet.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

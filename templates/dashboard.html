@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+
+{% block title %}OpenCliNDU | Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>OpenCliNDU</h1>
+<h2>Hospital Management Dashboard</h2>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Total Patients</h3>
+        <p>{{ patient_count }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Appointments</h3>
+        <p>{{ appointment_count }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Consultations</h3>
+        <p>{{ consultation_count }}</p>
+    </div>
+
+</div>
+
+{% endblock %}

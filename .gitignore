@@ -1,0 +1,23 @@
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Private database
+instance/
+*.db
+
+# Environment secrets
+.env
+.env.*
+
+# macOS files
+.DS_Store
+
+# Local backups
+*.bak
+*.sqlite
+*.sqlite3

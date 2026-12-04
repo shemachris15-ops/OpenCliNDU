@@ -1,0 +1,335 @@
+
+body {
+    margin: 0;
+    padding: 40px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #17324d;
+}
+
+h1 {
+    color: #087da7;
+    font-size: 32px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+    color: #64748b;
+}
+
+.card p {
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* LOGIN PAGE */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.login-container {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    box-sizing: border-box;
+}
+
+.login-container h1 {
+    text-align: center;
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.login-subtitle,
+.login-footer {
+    text-align: center;
+    color: #64748b;
+}
+
+.login-container label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #087da7;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-container button:hover {
+    background: #056386;
+}
+
+.message.error {
+    color: #b91c1c;
+    text-align: center;
+}
+
+/* =================================
+   OPENCLINDU MAIN APPLICATION LAYOUT
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #102a43;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 15px;
+}
+
+.brand {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #334e68;
+}
+
+.brand h2 {
+    color: #38bdf8;
+    margin-bottom: 5px;
+}
+
+.brand p {
+    color: #bcccdc;
+    font-size: 13px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.navigation a {
+    color: #d9e2ec;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.navigation a:hover {
+    background: #087da7;
+    color: white;
+}
+
+/* SIDEBAR FOOTER */
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 10px 5px;
+    border-top: 1px solid #334e68;
+}
+
+.sidebar-footer p {
+    color: #bcccdc;
+    font-size: 13px;
+}
+
+.sidebar-footer a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 75px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 35px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.topbar h3 {
+    color: #17324d;
+}
+
+.topbar span {
+    color: #087da7;
+    font-weight: bold;
+}
+
+.page-content {
+    padding: 35px;
+}
+
+/* MOBILE SUPPORT */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 190px;
+        padding: 15px 8px;
+    }
+
+    .page-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+}
+
+/* MAIN APPLICATION BODY */
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f1f5f9;
+}
+/* PATIENT TABLE */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.patient-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+.patient-table th,
+.patient-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.patient-table th {
+    background: #f1f5f9;
+    color: #17324d;
+}
+
+.message.success {
+    color: #15803d;
+}
+
+.message.error {
+    color: #b91c1c;
+}
+
+/* PATIENT PROFILE */
+
+.patient-profile {
+    margin-bottom: 25px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+}
+
+.profile-header h2 {
+    margin-bottom: 5px;
+}
+
+.profile-header p {
+    color: #64748b;
+}
+
+.profile-status {
+    color: #15803d;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.profile-grid label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.profile-grid p {
+    font-weight: bold;
+    color: #17324d;
+}
+
+@media (max-width: 600px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}

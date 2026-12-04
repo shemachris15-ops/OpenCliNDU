@@ -1,0 +1,184 @@
+
+{% extends "base.html" %}
+
+{% block title %}OpenCliNDU | Patients{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Patient Management</h1>
+        <p>Register and manage hospital patients.</p>
+    </div>
+</div>
+
+
+<div class="card">
+
+    <h2>🔎 Search Existing Patients</h2>
+
+    <p>Search for an existing patient before registering a new one.</p>
+
+    <form method="GET" action="{{ url_for('patients') }}">
+
+        <label>Patient Number, Name or Phone Number</label>
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Enter patient details"
+            value="{{ request.args.get('search', '') }}"
+        >
+
+        <button type="submit">Search Patient</button>
+
+    </form>
+
+    {% if search_results is not none %}
+
+        <h3>Search Results</h3>
+
+        {% if search_results %}
+
+            <table class="patient-table">
+
+                <thead>
+                    <tr>
+                        <th>Patient Number</th>
+                        <th>Full Name</th>
+                        <th>Phone</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for patient in search_results %}
+                    <tr>
+                        <td>{{ patient.patient_number }}</td>
+                        <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+                        <td>{{ patient.phone }}</td>
+                        <td>
+                            <a href="{{ url_for('patient_profile', patient_id=patient.id) }}">
+                                View Profile
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        {% else %}
+
+            <p>No matching patients found.</p>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+<div class="card patient-form">
+
+    <h2>Register New Patient</h2>
+
+    <form method="POST" action="{{ url_for('patients') }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label>First Name</label>
+                <input type="text" name="first_name"
+                       placeholder="First name" required>
+            </div>
+
+            <div>
+                <label>Last Name</label>
+                <input type="text" name="last_name"
+                       placeholder="Last name" required>
+            </div>
+
+            <div>
+                <label>Date of Birth</label>
+                <input type="date" name="date_of_birth" required>
+            </div>
+
+            <div>
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Phone Number</label>
+                <input type="tel" name="phone"
+                       placeholder="Phone number">
+            </div>
+
+            <div>
+                <label>Address</label>
+                <input type="text" name="address"
+                       placeholder="Patient address">
+            </div>
+
+        </div>
+
+        <button type="submit">Register Patient</button>
+
+    </form>
+
+</div>
+
+
+<div class="card">
+    <h2>Registered Patients</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-container">
+        <table class="patient-table">
+            <thead>
+                <tr>
+                    <th>Patient Number</th>
+                    <th>Full Name</th>
+                    <th>Date of Birth</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for patient in patients %}
+                <tr>
+                    <td>{{ patient.patient_number }}</td>
+                    <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+                    <td>{{ patient.date_of_birth }}</td>
+                    <td>{{ patient.gender }}</td>
+                    <td>{{ patient.phone or "N/A" }}</td>
+                    <td>
+    <a href="{{ url_for('patient_profile', patient_id=patient.id) }}">
+        View Profile
+    </a>
+</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No patients registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}OpenCliNDU{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>OpenCliNDU</h2>
+                <p>Healthcare System</p>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="{{ url_for('dashboard') }}"> 
+                    🏠 Dashboard
+                </a>
+
+                <a href="{{ url_for('patients') }}">👥 Patients</a>
+                <a href="{{ url_for('appointments') }}">📅 Appointments</a>
+                <a href="{{ url_for('consultations') }}">🩺 Consultations</a>
+                <a href="{{ url_for('diagnoses') }}">📋 Diagnoses</a>
+                <a href="{{ url_for('prescriptions') }}">💊 Pharmacy & Prescriptions</a>
+                <a href="{{ url_for('laboratory') }}">🧪 Laboratory</a>
+                <a href="{{ url_for('radiology') }}">🩻 Radiology</a>
+                <a href="{{ url_for('billing') }}">💳 Billing & Invoicing</a>
+                <a href="{{ url_for('users') }}">⚙️ User Management</a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>{{ session.get('full_name', 'Administrator') }}</p>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <h3>Hospital Management System</h3>
+                <span>{{ session.get('role', '') }}</span>
+            </header>
+
+            <section class="page-content">
+                {% block content %}
+                {% endblock %}
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

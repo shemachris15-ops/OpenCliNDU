@@ -1,0 +1,129 @@
+
+{% extends "base.html" %}
+
+{% block title %}OpenCliNDU | User Management{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>User Management</h1>
+    <p>Manage hospital staff accounts and system roles.</p>
+</div>
+
+<div class="card">
+
+    <h2>Create Staff Account</h2>
+
+    <form method="POST" action="{{ url_for('users') }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    name="full_name"
+                    placeholder="Enter staff full name"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Choose username"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="At least 12 characters"
+                    minlength="12"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Staff Role</label>
+
+                <select name="role" required>
+                    <option value="">Select role</option>
+                    <option value="Administrator">Administrator</option>
+                    <option value="Doctor">Doctor</option>
+                    <option value="Nurse">Nurse</option>
+                    <option value="Receptionist">Receptionist</option>
+                    <option value="Laboratory Staff">Laboratory Staff</option>
+                    <option value="Radiology Staff">Radiology Staff</option>
+                    <option value="Pharmacist">Pharmacist</option>
+                    <option value="Accountant">Accountant</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Create Staff Account</button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>Registered System Users</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-container">
+
+        <table class="patient-table">
+
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Date Created</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for user in users %}
+
+                <tr>
+                    <td>{{ user.full_name }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.role }}</td>
+                    <td>{{ user.created_at }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4">No system users found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

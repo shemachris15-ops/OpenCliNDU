@@ -1,0 +1,148 @@
+
+{% extends "base.html" %}
+
+{% block title %}OpenCliNDU | Laboratory{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Laboratory Management</h1>
+    <p>Manage laboratory test orders and results.</p>
+</div>
+
+<div class="card">
+
+    <h2>Order a Laboratory Test</h2>
+
+    <form method="POST" action="{{ url_for('laboratory') }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Select Patient</label>
+
+                <select name="patient_id" required>
+                    <option value="">Choose a patient</option>
+
+                    {% for patient in patients %}
+                    <option value="{{ patient.id }}">
+                        {{ patient.patient_number }} -
+                        {{ patient.first_name }} {{ patient.last_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div>
+                <label>Laboratory Test</label>
+
+                <input
+                    type="text"
+                    name="test_name"
+                    placeholder="Enter laboratory test name"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <button type="submit">Order Laboratory Test</button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>Laboratory Orders and Results</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-container">
+
+        <table class="patient-table">
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Test Name</th>
+                    <th>Order Date</th>
+                    <th>Status</th>
+                    <th>Result</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in laboratory_orders %}
+
+                <tr>
+                    <td>{{ order.patient_name }}</td>
+                    <td>{{ order.test_name }}</td>
+                    <td>{{ order.order_date }}</td>
+                    <td>{{ order.status }}</td>
+                    <td>{{ order.result or "Pending" }}</td>
+
+<td>
+    <form method="POST"
+          action="{{ url_for('update_laboratory', order_id=order.id) }}">
+
+        <select name="status" required>
+            <option value="Pending"
+                {% if order.status == "Pending" %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="In Progress"
+                {% if order.status == "In Progress" %}selected{% endif %}>
+                In Progress
+            </option>
+
+            <option value="Completed"
+                {% if order.status == "Completed" %}selected{% endif %}>
+                Completed
+            </option>
+
+            <option value="Cancelled"
+                {% if order.status == "Cancelled" %}selected{% endif %}>
+                Cancelled
+            </option>
+        </select>
+
+        <input
+            type="text"
+            name="result"
+            placeholder="Enter verified result"
+            value="{{ order.result or '' }}"
+        >
+
+        <button type="submit">Update</button>
+
+    </form>
+</td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6">No laboratory orders recorded yet.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

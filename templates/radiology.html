@@ -1,0 +1,151 @@
+
+{% extends "base.html" %}
+
+{% block title %}OpenCliNDU | Radiology{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Radiology Management</h1>
+    <p>Manage medical imaging examinations and reports.</p>
+</div>
+
+<div class="card">
+
+    <h2>Request a Radiology Examination</h2>
+
+    <form method="POST" action="{{ url_for('radiology') }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Select Patient</label>
+
+                <select name="patient_id" required>
+                    <option value="">Choose a patient</option>
+
+                    {% for patient in patients %}
+                    <option value="{{ patient.id }}">
+                        {{ patient.patient_number }} -
+                        {{ patient.first_name }} {{ patient.last_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div>
+                <label>Examination Type</label>
+
+                <select name="examination" required>
+                    <option value="">Select examination</option>
+                    <option value="X-Ray">X-Ray</option>
+                    <option value="CT Scan">CT Scan</option>
+                    <option value="MRI">MRI</option>
+                    <option value="Ultrasound">Ultrasound</option>
+                    <option value="Mammography">Mammography</option>
+                    <option value="Echocardiography">Echocardiography</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Request Examination</button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>Radiology Examination Records</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-container">
+
+        <table class="patient-table">
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Examination</th>
+                    <th>Order Date</th>
+                    <th>Status</th>
+                    <th>Radiology Report</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in radiology_orders %}
+
+                <tr>
+                    <td>{{ order.patient_name }}</td>
+                    <td>{{ order.examination }}</td>
+                    <td>{{ order.order_date }}</td>
+                    <td>{{ order.status }}</td>
+                    <td>{{ order.report or "Pending" }}</td>
+
+<td>
+    <form method="POST"
+          action="{{ url_for('update_radiology', order_id=order.id) }}">
+
+        <select name="status" required>
+            <option value="Pending"
+                {% if order.status == "Pending" %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="In Progress"
+                {% if order.status == "In Progress" %}selected{% endif %}>
+                In Progress
+            </option>
+
+            <option value="Completed"
+                {% if order.status == "Completed" %}selected{% endif %}>
+                Completed
+            </option>
+
+            <option value="Cancelled"
+                {% if order.status == "Cancelled" %}selected{% endif %}>
+                Cancelled
+            </option>
+        </select>
+
+        <textarea
+            name="report"
+            rows="3"
+            placeholder="Enter verified radiology report"
+        >{{ order.report or '' }}</textarea>
+
+        <button type="submit">Update</button>
+
+    </form>
+</td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6">No radiology examinations recorded yet.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
